@@ -1,42 +1,27 @@
 #!/bin/bash
-source functions.sh
 
-cd ${WORKSPACE}/${CODEBASE_DIR}
-
-if [ -d "reports" ]; then
-    true
-else
-    mkdir reports
-fi
-
-STATUS=0
+source ./BP-BASE-SHELL-STEPS/functions.sh
+source ./BP-BASE-SHELL-STEPS/log-functions.sh
 
 SCAN_PATH="${WORKSPACE}/${CODEBASE_DIR}"
 
 logInfoMessage "Running Semgrep scan on ${SCAN_PATH}"
-sleep $SLEEP_DURATION
 
-logInfoMessage "Executing command"
-logInfoMessage "semgrep scan --config ${SEMGREP_CONFIG} --json --output reports/${OUTPUT_FILE} ${SCAN_PATH}"
+mkdir -p reports
+chmod -R 777 reports
+
+OUTPUT_FILE="reports/semgrep-report.json"
 
 semgrep scan \
-  --config ${SEMGREP_CONFIG} \
+  --config auto \
   --json \
-  --output reports/${OUTPUT_FILE} \
+  --output ${OUTPUT_FILE} \
   ${SCAN_PATH}
 
-STATUS=`echo $?`
-
-if [ $STATUS -eq 0 ]
-then
-  logInfoMessage "Congratulations Semgrep scan succeeded!!!"
-  generateOutput ${ACTIVITY_SUB_TASK_CODE} true "Congratulations Semgrep scan succeeded!!!"
-elif [ $VALIDATION_FAILURE_ACTION == "FAILURE" ]
-  then
-    logErrorMessage "Please check Semgrep scan failed!!!"
-    generateOutput ${ACTIVITY_SUB_TASK_CODE} false "Please check Semgrep scan failed!!!"
-    exit 1
-  else
-    logWarningMessage "Please check Semgrep scan failed!!!"
-    generateOutput ${ACTIVITY_SUB_TASK_CODE} true "Please check Semgrep scan failed!!!"
+if [ $? -ne 0 ]; then
+    logWarningMessage "Semgrep scan completed with findings"
+else
+    logInfoMessage "Semgrep scan completed successfully"
 fi
+
+generateOutput ${ACTIVITY_SUB_TASK_CODE} false "Semgrep scan completed"

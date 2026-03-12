@@ -1,16 +1,12 @@
-FROM semgrep/semgrep:1.154.0-nonroot
+FROM semgrep/semgrep:1.154.0
 
-USER root
+RUN apk add --no-cache bash jq
 
-RUN apk add --no-cache bash 
-RUN apk add jq
+WORKDIR /app
 
-USER semgrep
-
-COPY build.sh .
-COPY semGrepScanner.sh .
-#COPY BP-BASE-SHELL-STEPS/functions.sh .
-#COPY BP-BASE-SHELL-STEPS/log-functions.sh .
+COPY --chmod=755 build.sh .
+COPY --chmod=755 semGrepScanner.sh .
+COPY BP-BASE-SHELL-STEPS ./BP-BASE-SHELL-STEPS
 
 ENV ACTIVITY_SUB_TASK_CODE=BP-SEMGREP-TASK
 ENV SLEEP_DURATION=5s
@@ -18,4 +14,4 @@ ENV VALIDATION_FAILURE_ACTION=WARNING
 ENV SEMGREP_CONFIG=auto
 ENV OUTPUT_FILE=semgrep-report.json
 
-ENTRYPOINT ["./build.sh"]
+ENTRYPOINT ["/app/build.sh"]

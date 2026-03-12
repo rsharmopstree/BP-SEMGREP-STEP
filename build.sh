@@ -1,8 +1,8 @@
 #!/bin/bash
-source ./BP-BASE-SHELL-STEPS/functions.sh
-source ./BP-BASE-SHELL-STEPS/log-functions.sh
+source /opt/buildpiper/shell-functions/functions.sh
+source /opt/buildpiper/shell-functions/log-functions.sh
 
 logInfoMessage "Starting Semgrep Scan"
 logInfoMessage "Workspace: ${WORKSPACE}/${CODEBASE_DIR}"
 
-./semGrepScanner.sh
+/home/buildpiper/semGrepScanner.sh

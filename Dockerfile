@@ -35,14 +35,9 @@ ENV ACTIVITY_SUB_TASK_CODE="BP-SEMGREP-TASK" \
 
 # Semgrep scan configuration
 ENV SEMGREP_CONFIG="auto" \
-    OUTPUT_FILE="semgrep-report.json"
-
-# Application and organization info
-ENV APPLICATION_NAME="" \
-    ORGANIZATION="" \
-    SOURCE_KEY="" \
-    REPORT_FILE_PATH="null" \
-    MI_SERVER_ADDRESS=""
+    OUTPUT_FILE="semgrep-report.json" \
+    REPORT_TYPE="json" \
+    DEBUG="false"
 
 # Final permissions
 RUN chown -R buildpiper:buildpiper /bp/workspace && \
@@ -52,4 +47,4 @@ RUN chown -R buildpiper:buildpiper /bp/workspace && \
 # Switch to non-root user
 USER buildpiper
 
-ENTRYPOINT ["/home/buildpiper/build.sh"]
+ENTRYPOINT ["./build.sh"]

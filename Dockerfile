@@ -37,7 +37,12 @@ ENV ACTIVITY_SUB_TASK_CODE="BP-SEMGREP-TASK" \
 ENV SEMGREP_CONFIG="auto" \
     OUTPUT_FILE="semgrep-report.json" \
     REPORT_TYPE="json" \
-    DEBUG="false"
+    DEBUG="false" \
+    APPLICATION_NAME="" \
+    ORGANIZATION="" \
+    SOURCE_KEY="" \
+    REPORT_FILE_PATH="null" \
+    MI_SERVER_ADDRESS=""
 
 # Final permissions
 RUN chown -R buildpiper:buildpiper /bp/workspace && \

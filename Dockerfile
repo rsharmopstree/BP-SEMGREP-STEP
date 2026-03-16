@@ -37,8 +37,10 @@ ENV ACTIVITY_SUB_TASK_CODE="BP-SEMGREP-TASK" \
 ENV SEMGREP_CONFIG="auto" \
     OUTPUT_FILE="semgrep-report.json" \
     REPORT_TYPE="json" \
-    DEBUG="false" \
-    APPLICATION_NAME="" \
+    DEBUG="false" 
+
+# Application and organization info
+ENV APPLICATION_NAME="" \
     ORGANIZATION="" \
     SOURCE_KEY="" \
     REPORT_FILE_PATH="null" \

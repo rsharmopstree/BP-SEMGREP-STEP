@@ -64,7 +64,7 @@ if [[ "${REPORT_TYPE}" == "json" || "${REPORT_TYPE}" == "both" ]]; then
 
     logInfoMessage "Scan Summary -> ERROR: ${ERROR} | WARNING: ${WARNING} | INFO: ${INFO}"
 
-    HORIZONTAL_CSV="reports/semgrep_results.csv"
+    HORIZONTAL_CSV="reports/${OUTPUT_CSV}"
     echo "RuleID,File,Line,Severity,Message,CWE" > "${HORIZONTAL_CSV}"
 
     if [ -s "${JSON_REPORT}" ]; then

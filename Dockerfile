@@ -19,10 +19,14 @@ RUN mkdir -p \
     /bp/workspace && \
     chown -R buildpiper:buildpiper /src /bp /opt
 
-# Copy shell scripts with correct ownership
+# Copy files with correct ownership
 COPY --chown=buildpiper:buildpiper build.sh /home/buildpiper/build.sh
 COPY --chown=buildpiper:buildpiper semGrepScanner.sh /home/buildpiper/semGrepScanner.sh
 COPY --chown=buildpiper:buildpiper BP-BASE-SHELL-STEPS /opt/buildpiper/shell-functions/
+
+# Also copy to WORKDIR so relative entrypoint works
+COPY build.sh .
+COPY semGrepScanner.sh .
 
 # Make scripts executable
 RUN chmod +x /home/buildpiper/build.sh && \
@@ -31,13 +35,14 @@ RUN chmod +x /home/buildpiper/build.sh && \
 # Task and execution configuration
 ENV ACTIVITY_SUB_TASK_CODE="BP-SEMGREP-TASK" \
     SLEEP_DURATION="5s" \
-    VALIDATION_FAILURE_ACTION="WARNING"
-
+    VALIDATION_FAILURE_ACTION="WARNING" \
+    DEBUG="false"
+    
 # Semgrep scan configuration
 ENV SEMGREP_CONFIG="auto" \
-    OUTPUT_FILE="semgrep-report.json" \
     REPORT_TYPE="json" \
-    DEBUG="false" 
+    OUTPUT_CSV="semgrep_scan_report.csv" \
+    OUTPUT_FILE="semgrep_scan_report.json"
 
 # Application and organization info
 ENV APPLICATION_NAME="" \
